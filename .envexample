@@ -1,0 +1,17 @@
+# ===== DeepSeek =====
+DEEPSEEK_API_KEY=""
+DEEPSEEK_MODEL="deepseek-flash"
+DEEPSEEK_BASE_URL="https://api.deepseek.com"
+# 可选：enabled / disabled（关闭深度思考可降低延迟）
+DEEPSEEK_THINKING="enabled"
+
+# ===== 可选：BGE-M3 语义检索（OpenAI 兼容 embeddings 服务）=====
+# 不填则自动使用内置离线向量 + BM25 混合检索
+EMBEDDING_PROVIDER="auto"
+EMBEDDING_API_KEY=""
+EMBEDDING_BASE_URL="https://api.siliconflow.cn/v1"
+EMBEDDING_MODEL="BAAI/bge-m3"
+
+# ===== 服务 =====
+HOST="127.0.0.1"
+PORT="8000"
