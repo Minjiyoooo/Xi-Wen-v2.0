@@ -1,0 +1,14 @@
+# 析文 · 后端依赖
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+python-dotenv>=1.0
+openai>=1.50
+httpx>=0.27
+numpy>=1.26
+pypdf>=5.0
+python-docx>=1.1
+charset-normalizer>=3.3
+
+# Windows 下转换旧版 .doc（需要本机安装 Word / WPS）
+pywin32>=306; sys_platform == "win32"

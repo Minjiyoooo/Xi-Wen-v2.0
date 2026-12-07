@@ -1,0 +1,12 @@
+.env
+提示词.md
+
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+env/
+data/
+*.log

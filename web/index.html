@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17201E">
+<title>析文 · 文档智能分析 Agent</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12m0 0 5-5m-5 5-5-5M4 20h16"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 11.5 20 4l-7.5 16-2.3-6.2L4 11.5z"/><path d="M10.2 13.8 20 4"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4v7h-7"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17 19 7"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3z"/><path d="M12 9v5M12 17.5v.1"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M9 7H5.5A2.5 2.5 0 0 0 3 9.5V13h6V9.5M21 7h-3.5A2.5 2.5 0 0 0 15 9.5V13h6V9.5" fill="none"/></symbol>
+</svg>
+
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <div class="brand">
+        <div class="brand-mark"><span>析</span></div>
+        <div class="brand-text">
+          <h1>析文</h1>
+          <p>文档智能分析 · Agent</p>
+        </div>
+      </div>
+      <button class="icon-btn sidebar-close" id="btnCloseSidebar" title="关闭">
+        <svg><use href="#i-close"/></svg>
+      </button>
+    </div>
+
+    <div class="library-row">
+      <div class="select-wrap">
+        <select id="librarySelect" aria-label="选择文档库"></select>
+        <svg class="select-chevron"><use href="#i-chevron"/></svg>
+      </div>
+      <button class="icon-btn dark" id="btnNewLibrary" title="新建文档库">
+        <svg><use href="#i-plus"/></svg>
+      </button>
+      <button class="icon-btn dark" id="btnLibraryMenu" title="管理文档库">
+        <svg><use href="#i-more"/></svg>
+      </button>
+    </div>
+
+    <section class="upload-zone" id="uploadZone" tabindex="0" role="button" aria-label="上传文档">
+      <input type="file" id="fileInput" multiple accept=".doc,.docx,.pdf,.txt,.md,.markdown" hidden>
+      <div class="upload-icon"><svg><use href="#i-upload"/></svg></div>
+      <div class="upload-text">
+        <strong>上传文档</strong>
+        <span>拖拽文件到此，或点击选择</span>
+      </div>
+      <div class="upload-hint" id="uploadHint">DOC · DOCX · PDF · TXT · MD</div>
+      <div class="upload-progress" id="uploadProgress" hidden>
+        <div class="upload-progress-bar"><span id="uploadBar"></span></div>
+        <span id="uploadLabel">上传中 0%</span>
+      </div>
+    </section>
+
+    <div class="docs-header">
+      <div class="docs-title">文档 <span id="docCount">0</span></div>
+      <div class="docs-actions">
+        <button class="mini-link" id="btnSelectAll">全选</button>
+        <span class="dot-sep">·</span>
+        <button class="mini-link" id="btnClearSelection">清空</button>
+      </div>
+    </div>
+
+    <div class="doc-search">
+      <svg><use href="#i-search"/></svg>
+      <input id="docFilter" placeholder="筛选文档…" autocomplete="off">
+    </div>
+
+    <div class="doc-list" id="docList"></div>
+
+    <div class="sidebar-foot">
+      <div class="status-line">
+        <span class="dot" id="llmDot"></span>
+        <span id="llmStatus">正在连接…</span>
+      </div>
+      <div class="status-line subtle" id="embedStatus">检索：检测中…</div>
+      <button class="link-btn" id="btnReindex" hidden>
+        <svg><use href="#i-refresh"/></svg> 重建语义索引
+      </button>
+    </div>
+  </aside>
+
+  <div class="scrim" id="sidebarScrim"></div>
+
+  <main class="workspace">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="btnOpenSidebar" title="打开文档库">
+        <svg><use href="#i-menu"/></svg>
+      </button>
+      <div class="scope-info">
+        <span class="scope-label">问答范围</span>
+        <span class="scope-value" id="scopeValue">全部文档</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="ghost-btn" id="btnLibraryOverview">
+          <svg><use href="#i-book"/></svg><span>文库洞察</span>
+        </button>
+        <button class="ghost-btn" id="btnNewChat">
+          <svg><use href="#i-plus"/></svg><span>新对话</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="chat" id="chat">
+      <div class="messages" id="messages"></div>
+    </div>
+
+    <div class="composer-wrap">
+      <div class="scope-chips" id="scopeChips"></div>
+      <div class="composer" id="composer">
+        <textarea id="input" rows="1" placeholder="向析文提问，例如：总结这批文档的核心结论…" autocomplete="off"></textarea>
+        <button class="send-btn" id="btnSend" title="发送">
+          <svg class="send-icon"><use href="#i-send"/></svg>
+          <svg class="stop-icon"><use href="#i-stop"/></svg>
+        </button>
+      </div>
+      <div class="composer-hint">Enter 发送 · Shift + Enter 换行 · 回答均附带文档来源</div>
+    </div>
+  </main>
+
+  <aside class="insight" id="insight">
+    <div class="insight-head">
+      <div class="insight-tabs" role="tablist">
+        <button class="insight-tab active" data-tab="doc" id="tabDoc">文档洞察</button>
+        <button class="insight-tab" data-tab="library" id="tabLibrary">文库概览</button>
+      </div>
+      <button class="icon-btn insight-close" id="btnCloseInsight" title="关闭">
+        <svg><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="insight-body" id="insightBody"></div>
+  </aside>
+  <div class="scrim insight-scrim" id="insightScrim"></div>
+</div>
+
+<div class="toast-stack" id="toastStack"></div>
+<div class="modal-root" id="modalRoot" hidden>
+  <div class="modal-backdrop" data-close="true"></div>
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <h3 id="modalTitle"></h3>
+      <button class="icon-btn" id="modalClose" title="关闭"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+
+<script src="/vendor/marked.min.js"></script>
+<script src="/vendor/purify.min.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
